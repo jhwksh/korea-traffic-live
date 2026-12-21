@@ -9,7 +9,7 @@
 
 /* ============ 1. 설정 (여기만 바꾸면 돼요) ============ */
 const CONFIG = {
-  USE_DUMMY: true,          // 실제 데이터로 바꿀 때 false
+  USE_DUMMY: false,         // true 면 테스트용 가짜 데이터, false 면 실제 데이터
   API_URL: '/api/traffic',  // Vercel 프록시 (앱과 같은 사이트라서 이 주소 그대로 쓰면 돼요)
   REFRESH_MS: 2 * 60 * 1000, // 2분마다 자동 갱신
   SOURCE_LABEL: '국토교통부 ITS 국가교통정보센터',
