@@ -39,7 +39,13 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
     return res.status(200).json({ updated: new Date().toISOString(), source: SOURCE, items });
   } catch (e) {
-    return res.status(502).json({ error: String((e && e.message) || e) });
+    // "fetch failed" 만으로는 이유를 몰라서, 진짜 이유(cause)와 서버 지역을 같이 알려 줘요 (키는 절대 안 담아요)
+    const c = e && e.cause;
+    return res.status(502).json({
+      error: String((e && e.message) || e),
+      cause: c ? String(c.code || c.message || c) : null,
+      region: process.env.VERCEL_REGION || null,
+    });
   }
 };
 
