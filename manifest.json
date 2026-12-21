@@ -1,0 +1,13 @@
+{
+  "name": "지금도로 · 실시간 교통 속보",
+  "short_name": "지금도로",
+  "description": "내 길과 놀러 갈 곳의 사고·통제를 한눈에",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf8fa",
+  "theme_color": "#d6336c",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

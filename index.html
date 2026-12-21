@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지금도로 · 실시간 교통 속보</title>
+<meta name="description" content="내 길과 놀러 갈 곳의 사고·통제를 한눈에. 동승자용 실시간 교통 속보판.">
+<meta name="theme-color" content="#fff4f7">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <h1>🚗 지금도로</h1>
+    <div class="tools">
+      <button id="btnFont" class="chip" aria-label="글자 크기 키우기">가+</button>
+      <button id="btnSound" class="chip" aria-pressed="false" aria-label="새 속보 알림음">🔕</button>
+    </div>
+  </div>
+  <p class="meta" id="meta">불러오는 중…</p>
+  <p class="notice">🚘 운전자는 내비를 쓰고, 이 앱은 <b>동승자용</b>이에요. 운전 중에는 보지 마세요.</p>
+</header>
+
+<!-- 🚨 긴급 속보 배너 -->
+<section id="alertBanner" class="alert" hidden aria-live="polite"></section>
+
+<!-- 탭 -->
+<nav class="tabs" id="tabs" role="tablist">
+  <button role="tab" data-tab="my" class="tab">내 길</button>
+  <button role="tab" data-tab="all" class="tab on">전체</button>
+  <button role="tab" data-tab="hw" class="tab">고속도로</button>
+  <button role="tab" data-tab="seoul" class="tab">서울 시내</button>
+  <button role="tab" data-tab="trip" class="tab">놀러 갈 곳</button>
+  <button role="tab" data-tab="near" class="tab">📍 근처</button>
+</nav>
+
+<!-- 탭별 컨트롤 -->
+<section id="ctrlMy" class="ctrl" hidden>
+  <form id="roadForm" class="row">
+    <input id="roadInput" type="text" placeholder="자주 가는 길 (예: 경부고속도로)" autocomplete="off">
+    <button class="btn" type="submit">추가</button>
+  </form>
+  <div id="roadChips" class="chips"></div>
+</section>
+
+<section id="ctrlTrip" class="ctrl" hidden>
+  <div id="regionChips" class="chips"></div>
+</section>
+
+<section id="ctrlNear" class="ctrl" hidden>
+  <div class="row">
+    <button id="btnLocate" class="btn">📍 내 위치 찾기</button>
+    <select id="radius" aria-label="반경">
+      <option value="5">5km</option>
+      <option value="20" selected>20km</option>
+      <option value="50">50km</option>
+    </select>
+  </div>
+  <p class="hint">위치는 이 폰 안에서만 쓰고, 서버로 보내지 않아요.</p>
+</section>
+
+<p id="status" class="status" hidden></p>
+<main id="list" class="list" aria-live="polite"></main>
+
+<!-- 광고 자리 (지금은 비워 둠. 애드센스 승인 뒤 코드만 넣기) -->
+<div id="adSlot" class="ad" aria-hidden="true"></div>
+
+<!-- 공식 교통방송 -->
+<section class="radio">
+  <h2>📻 공식 교통방송 바로 듣기</h2>
+  <div class="radio-grid">
+    <a class="btn ghost" href="https://www.tbn.or.kr" target="_blank" rel="noopener">TBN 교통방송</a>
+    <a class="btn ghost" href="https://www.youtube.com/@tbntong" target="_blank" rel="noopener">TBN 유튜브</a>
+    <a class="btn ghost" href="https://tbs.seoul.kr" target="_blank" rel="noopener">TBS 서울교통방송</a>
+    <a class="btn ghost" href="https://www.youtube.com/@seoultbs" target="_blank" rel="noopener">TBS 유튜브</a>
+  </div>
+  <p class="hint">방송은 공식 사이트로 연결만 해요. 우리가 재송출하지 않아요.</p>
+</section>
+
+<footer class="foot">
+  <p id="source">출처: 국토교통부 ITS 국가교통정보센터</p>
+  <p>교통 정보는 실제와 다를 수 있는 <b>참고용</b>이에요. 길 안내는 내비 앱을 이용해 주세요.</p>
+  <p>© 지금도로</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
